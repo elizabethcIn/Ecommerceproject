@@ -1,5 +1,9 @@
 package calculos
 
+type Facturable interface {
+	CalcularTotalFactura() float64
+}
+
 func CalcularSubtotal(precio float64, cantidad float64) float64 {
 	return precio * cantidad
 }
