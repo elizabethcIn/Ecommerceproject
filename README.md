@@ -1,0 +1,20 @@
+E-commerce API - Proyecto final de Programación Orientada a Objetos
+Estudiante: Vanessa Condoy
+
+¿De qué trata el proyecto?
+Para este proyecto final, decidí llevar mi sistema de E-commerce (que inicié en los Autónomos 1 y 2) al siguiente nivel. El objetivo principal fue transformar mi código de consola en una API REST funcional, demostrando cómo los conceptos de la POO se aplican en la creación de microservicios reales
+
+Decisiones de diseño
+-Uso de Go y JSON: Decidí usar Go para el backend porque es un lenguaje muy rápido. Para la comunicación, implementé la serialización en JSON, ya que es el estándar de la industria que permite que este sistema se conecte en el futuro con una página web en React o una aplicación móvil
+-Concurrencia con Canales (Channels): Como vimos en las últimas clases, agregué una Goroutine que trabaja con un Canal (chan string). Lo usé para manejar los logs de auditoría en segundo plano, evitando que el servidor se bloquee mientras atiende los pedidos de los usuarios
+-Mantener la Encapsulación: Reutilicé la estructura Producto de mi Autónomo 2. Aunque ahora los datos llegan por la URL, el sistema sigue validando todo a través de mis métodos para evitar que ingresen precios o cantidades negativas
+
+Implicaciones y limitaciones
+-Limitación: Al no haber visto bases de datos (SQL) en la materia, el sistema procesa y calcula todo en memoria (RAM). Esto significa que los datos de la factura no se guardan si se apaga el servidor
+-Implicación: A pesar de no tener base de datos, la arquitectura está lista para producción. Gracias a que uso interfaces HTTP estándar, un frontend podría consumir mis servicios de cálculo (/api/calcular) de forma inmediata y segura
+
+Prueba del sistema
+1.Ejecutar el sistema main.go.
+2.Abrir el navegador en:http://localhost:8080/api/calcular?precio=600&cantidad=2 para ver la respuesta JSON con la factura
+3.Para probar el manejo de errores, probar con un valor negativo: http://localhost:8080/api/calcular?precio=-10&cantidad=2 
+
