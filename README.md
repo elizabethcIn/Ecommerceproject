@@ -14,7 +14,9 @@ Implicaciones y limitaciones
 -Implicación: A pesar de no tener base de datos, la arquitectura está lista para producción. Gracias a que uso interfaces HTTP estándar, un frontend podría consumir mis servicios de cálculo (/api/calcular) de forma inmediata y segura
 
 Prueba del sistema
-1.Ejecutar el sistema main.go.
-2.Abrir el navegador en:http://localhost:8080/api/calcular?precio=600&cantidad=2 para ver la respuesta JSON con la factura
-3.Para probar el manejo de errores, probar con un valor negativo: http://localhost:8080/api/calcular?precio=-10&cantidad=2 
+1. Ejecutar el archivo ¨main go en la terminal con el comando¨go run main go¨
+2. El servidor correrá en el puerto 8080.
+3. Abrir el navegador y entrar a: http://localhost:8080 
+4. Se visualizará inmediatamente la respuesta en formato JSON:
+   {"nombre":"Laptop Lenovo","precio":600,"cantidad":10} 
 
