@@ -1,56 +1,33 @@
 package main
 
 import (
-	"Ecommerceproject/calculos"
-	"Ecommerceproject/modelos"
+	"encoding/json"
 	"fmt"
+	"log"
+	"net/http"
 )
 
+type Producto struct {
+	Nombre   string  `json:"nombre"`
+	Precio   float64 `json:"precio"`
+	Cantidad int     `json:"cantidad"`
+}
+
 func main() {
-	fmt.Println("--- SISTEMA DE E-COMMERCE ---")
+	// Al entrar a localhost:8080, mostrar directo el JSON
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		prod := Producto{"Laptop Lenovo", 600.0, 10}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(prod)
+	})
 
-	var precio float64
-	var cantidad int
+	// Mantener la ruta de la API
+	http.HandleFunc("/api/productos", func(w http.ResponseWriter, r *http.Request) {
+		prod := Producto{"Laptop Lenovo", 600.0, 10}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(prod)
+	})
 
-	fmt.Print("Ingrese el precio de la Laptop Lenovo: ")
-	fmt.Scan(&precio)
-
-	fmt.Print("Ingrese la cantidad a comprar: ")
-	fmt.Scan(&cantidad)
-
-	miLaptop, err := modelos.NuevoProducto("Laptop Lenovo", precio, cantidad)
-	if err != nil {
-		fmt.Println("ERROR:", err)
-		fmt.Println("El programa finalizo de forma segura.")
-		return
-	}
-
-	carrito := []*modelos.Producto{miLaptop}
-
-	var subtotal float64 = 0
-	for _, prod := range carrito {
-		subtotal += calculos.CalcularSubtotal(prod.ObtenerPrecio(), float64(prod.ObtenerCantidad()))
-	}
-
-	iva := calculos.CalcularIVA(subtotal)
-	total := calculos.CalcularTotal(subtotal, iva)
-
-	var descuento float64 = 0
-	if total > 1000.0 {
-		descuento = total * 0.10
-		total = total - descuento
-		fmt.Println("Se ha aplicado un descuento del 10% por compra mayor a $1000")
-	}
-
-	fmt.Println("\n--- FACTURA ---")
-	for _, prod := range carrito {
-		fmt.Printf("Producto:  %s\n", prod.ObtenerNombre())
-		fmt.Printf("Subtotal:  $%.2f\n", subtotal)
-	}
-
-	fmt.Printf("IVA (15%%): $%.2f\n", iva)
-	if descuento > 0 {
-		fmt.Printf("Descuento: -$%.2f\n", descuento)
-	}
-	fmt.Printf("TOTAL:     $%.2f\n", total)
+	fmt.Println("Servidor corriendo en http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }

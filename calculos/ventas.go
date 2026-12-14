@@ -1,11 +1,9 @@
 package calculos
 
-// Interfaz facturable
 type Facturable interface {
 	CalcularTotalFactura() float64
 }
 
-// Funciones de cálculo
 func CalcularSubtotal(precio float64, cantidad float64) float64 {
 	return precio * cantidad
 }
